@@ -1,0 +1,180 @@
+package com.danulykk.coctracker.domain
+
+/**
+ * Maps Clash of Clans entity names to bundled PNG sprites in app/src/main/assets/sprites/.
+ * Uses compound-first ordering and explicit null overrides to prevent greedy substring collisions.
+ */
+object SpriteResolver {
+    private val entries: List<Pair<String, String?>> = listOf(
+        // Explicit null overrides to prevent greedy substring collisions
+        "super wizard tower" to null,
+        "air bombs" to null,
+        "ruin witch" to null,
+        "meteor golem" to null,
+
+        // TH19 & multi-word compound names
+        "firecracker tower" to "firecracker-tower.png",
+        "spiky tower" to "spiky-tower.png",
+        "guardian shrine" to "guardian-shrine.png",
+        "squad barracks" to "squad-barracks.png",
+        "hero hall" to "hero-hall.png",
+        "multi-gear tower" to "multi-gear-tower.png",
+        "multi gear tower" to "multi-gear-tower.png",
+        "barbarian hall" to "town-hall.png",
+        "archer hall" to "town-hall.png",
+        "wizard hall" to "town-hall.png",
+        "barch squad" to "barbarian.png",
+        "greedy raven" to "greedy-raven.png",
+        "smasher guardian" to "smasher.png",
+        "longshot guardian" to "longshot.png",
+        "logger guardian" to "logger.png",
+        "multi-archer tower" to "multi-archer-tower.png",
+        "multi archer tower" to "multi-archer-tower.png",
+        "ricochet cannon" to "ricochet-cannon.png",
+        "electro dragon" to "electro-dragon.png",
+        "dragon duke" to "dragon-duke.png",
+        "minion prince" to "minion-prince.png",
+        "barbarian king" to "barbarian-king.png",
+        "archer queen" to "archer-queen.png",
+        "grand warden" to "grand-warden.png",
+        "royal champion" to "royal-champion.png",
+        "apprentice warden" to "apprentice-warden.png",
+        "poison lizard" to "poison-lizard.png",
+        "electro owl" to "electro-owl.png",
+        "mighty yak" to "mighty-yak.png",
+        "spirit fox" to "spirit-fox.png",
+        "angry jelly" to "angry-jelly.png",
+        "air defense" to "air-defense.png",
+        "air sweeper" to "air-sweeper.png",
+        "archer tower" to "archer-tower.png",
+        "wizard tower" to "wizard-tower.png",
+        "bomb tower" to "bomb-tower.png",
+        "hidden tesla" to "hidden-tesla.png",
+        "inferno tower" to "inferno-tower.png",
+        "eagle artillery" to "eagle-artillery.png",
+        "spell tower" to "spell-tower.png",
+        "clan castle" to "clan-castle.png",
+        "builder's hut" to "builders-hut.png",
+        "builders hut" to "builders-hut.png",
+        "town hall" to "town-hall.png",
+
+        // Spells
+        "skeleton spell" to "skeleton-spell.png",
+        "bat spell" to "bat-spell.png",
+        "clone spell" to "clone-spell.png",
+        "earthquake spell" to "earthquake-spell.png",
+        "haste spell" to "haste-spell.png",
+        "invisibility spell" to "invisibility-spell.png",
+        "jump spell" to "jump-spell.png",
+        "lightning spell" to "lightning-spell.png",
+        "poison spell" to "poison-spell.png",
+        "recall spell" to "recall-spell.png",
+        "healing spell" to "healing-spell.png",
+        "rage spell" to "rage-spell.png",
+        "freeze spell" to "freeze-spell.png",
+        "overgrowth spell" to "overgrowth-spell.png",
+        "revive spell" to "revive-spell.png",
+        "ice block spell" to "ice-block-spell.png",
+        "totem spell" to "totem-spell.png",
+        "angry spell" to "angry-spell.png",
+        "heroic spell" to "heroic-spell.png",
+
+        // Troops & Sieges (compound)
+        "troop launcher" to "troop-launcher.png",
+        "sky wagon" to "sky-wagon.png",
+        "root rider" to "root-rider.png",
+        "dragon rider" to "dragon-rider.png",
+        "electro titan" to "electro-titan.png",
+        "baby dragon" to "baby-dragon.png",
+        "wall breaker" to "wall-breaker.png",
+        "hog rider" to "hog-rider.png",
+        "ice golem" to "ice-golem.png",
+        "lava hound" to "lava-hound.png",
+        "wall wrecker" to "wall-wrecker.png",
+        "battle blimp" to "battle-blimp.png",
+        "stone slammer" to "stone-slammer.png",
+        "siege barracks" to "siege-barracks.png",
+        "log launcher" to "log-launcher.png",
+        "flame flinger" to "flame-flinger.png",
+        "battle drill" to "battle-drill.png",
+
+        // Buildings & Traps (compound)
+        "seeking air mine" to "seeking-air-mine.png",
+        "giga bomb" to "giga-bomb.png",
+        "giant bomb" to "giant-bomb.png",
+        "air bomb" to "air-bomb.png",
+        "spring trap" to "spring-trap.png",
+        "tornado trap" to "tornado-trap.png",
+        "skeleton trap" to "skeleton-trap.png",
+        "dark elixir drill" to "dark-elixir-drill.png",
+        "elixir collector" to "elixir-collector.png",
+        "gold mine" to "gold-mine.png",
+        "gold storage" to "gold-storage.png",
+        "dark elixir storage" to "dark-elixir-storage.png",
+        "elixir storage" to "elixir-storage.png",
+        "army camp" to "army-camp.png",
+        "dark barracks" to "dark-barracks.png",
+        "dark spell factory" to "dark-spell-factory.png",
+        "spell factory" to "spell-factory.png",
+        "pet house" to "pet-house.png",
+
+        // Single words
+        "l.a.s.s.i" to "l.a.s.s.i.png",
+        "lassi" to "l.a.s.s.i.png",
+        "unicorn" to "unicorn.png",
+        "frosty" to "frosty.png",
+        "diggy" to "diggy.png",
+        "phoenix" to "phoenix.png",
+        "cannon" to "cannon.png",
+        "mortar" to "mortar.png",
+        "x-bow" to "x-bow.png",
+        "x bow" to "x-bow.png",
+        "xbow" to "x-bow.png",
+        "scattershot" to "scattershot.png",
+        "monolith" to "monolith.png",
+        "valkyrie" to "valkyrie.png",
+        "witch" to "witch.png",
+        "bowler" to "bowler.png",
+        "dragon" to "dragon.png",
+        "p.e.k.k.a" to "p.e.k.k.a.png",
+        "pekka" to "p.e.k.k.a.png",
+        "headhunter" to "headhunter.png",
+        "druid" to "druid.png",
+        "balloon" to "balloon.png",
+        "wizard" to "wizard.png",
+        "healer" to "healer.png",
+        "miner" to "miner.png",
+        "yeti" to "yeti.png",
+        "golem" to "golem.png",
+        "minion" to "minion.png",
+        "archer" to "archer.png",
+        "barbarian" to "barbarian.png",
+        "giant" to "giant.png",
+        "goblin" to "goblin.png",
+        "laboratory" to "laboratory.png",
+        "workshop" to "workshop.png",
+        "blacksmith" to "blacksmith.png",
+        "barracks" to "barracks.png",
+        "firespitter" to "firespitter.png",
+        "thrower" to "thrower.png",
+        "furnace" to "furnace.png",
+        "sneezy" to "sneezy.png",
+        "smasher" to "smasher.png",
+        "longshot" to "longshot.png",
+        "logger" to "logger.png",
+        "bomb" to "bomb.png"
+    )
+
+    fun allReferencedFilenames(): Set<String> = entries.mapNotNull { it.second }.toSet()
+
+    fun resolveAssetUri(name: String?): String? {
+        if (name.isNullOrBlank()) return null
+        val lower = name.lowercase()
+        for ((key, filename) in entries) {
+            if (lower.contains(key)) {
+                return filename?.let { "file:///android_asset/sprites/$it" }
+            }
+        }
+        return null
+    }
+}

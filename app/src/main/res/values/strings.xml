@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoC TH19 Tracker</string>
+    <string name="widget_name">CoC TH19 Timers</string>
+    <string name="widget_description">Live Clash of Clans TH19 Builder, Lab, Pet &amp; Helper Hut timers.</string>
+</resources>
