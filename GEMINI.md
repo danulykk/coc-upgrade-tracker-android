@@ -39,4 +39,4 @@ Run Gradle commands from `%LOCALAPPDATA%\Android\clash-link`:
 
 ## Verification & Previews
 - Always run `.\gradlew.bat testDebugUnitTest` (via `%LOCALAPPDATA%\Android\clash-link`) after modifying domain, data, asset, or UI code.
-- When changing Compose UI, verify `@Preview` functions (`UpgradesScreenPreview`, `TimelineScreenPreview`, `VillageScreenPreview`, `OresScreenPreview`) using the Android Compose Preview sidecar (`reference`: `gradle://.?:app@debug`, `project_dir`: `C:\Users\danya\AppData\Local\Android\clash-link`).
+- When changing Compose UI, verify `@Preview` functions (`UpgradesScreenPreview`, `TimelineScreenPreview`, `VillageScreenPreview`, `OresScreenPreview`) using the Android Compose Preview sidecar (`reference`: `gradle://.?:app@debug`, `project_dir`: `%LOCALAPPDATA%\Android\clash-link`).

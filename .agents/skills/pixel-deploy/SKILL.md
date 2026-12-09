@@ -7,9 +7,9 @@ description: Build, test, and deploy the standalone CoC TH19 Tracker Android app
 
 ## Why the ASCII Junction Matters
 This workspace lives under a non-ASCII OneDrive path (`Робочий стіл`), which causes AAPT2 / Gradle failures on Windows. Always invoke Gradle or `android` CLI from the ASCII junction:
-- **Project dir**: `C:\Users\danya\AppData\Local\Android\clash-link`
-- **JDK 17**: `C:\Users\danya\AppData\Local\Android\jdk-17`
-- **Android SDK**: `C:\Users\danya\AppData\Local\Android\Sdk`
+- **Project dir**: `%LOCALAPPDATA%\Android\clash-link`
+- **JDK 17**: `%LOCALAPPDATA%\Android\jdk-17`
+- **Android SDK**: `%LOCALAPPDATA%\Android\Sdk`
 
 ## Quick Deploy (Recommended)
 Run the repository deploy script from the workspace root:
